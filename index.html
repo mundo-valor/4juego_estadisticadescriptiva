@@ -258,7 +258,11 @@ body.shaking #app{animation:shakeScreen .8s}
 
   <!-- INICIO -->
   <section id="scr-start" class="screen">
-    <img src="logo-evmc.png" alt="Logo Escuela de Valuación Miguel Camacaro" class="brand-emblem">
+    <img src="LOGO%20EVMC.jpg.png"
+         data-fallbacks="LOGO%20EVMC.jpg_2.png,LOGO%20EVMC.png,logo-evmc.png"
+         onerror="loadNextLogo(this)"
+         alt="Logo Escuela de Valuación Miguel Camacaro"
+         class="brand-emblem">
     <h1 class="logo">La Escalera del Valuador</h1>
     <p class="sub">Pon a prueba tu dominio en <b>Estadística Descriptiva aplicada al Mercado Inmobiliario</b>. Escala los 5 peldaños del rigor técnico —desde tendencias centrales hasta saneamiento muestral e intervalos de confianza— hasta alcanzar <b>1.000.000 de puntos</b>.</p>
     <p class="sub" style="font-size:.82rem">20 preguntas · 20 segundos por reactivo · 2 comodines estratégicos</p>
@@ -331,6 +335,17 @@ body.shaking #app{animation:shakeScreen .8s}
 </div>
 
 <script>
+function loadNextLogo(img) {
+  const list = (img.dataset.fallbacks || "").split(",").filter(Boolean);
+  if (list.length > 0) {
+    const next = list.shift();
+    img.dataset.fallbacks = list.join(",");
+    img.src = next;
+  } else {
+    img.onerror = null;
+  }
+}
+
 const LEVELS = [
   { name: "Peldaño 1 · Tendencia Central", target: 10000, pts: 2500 },
   { name: "Peldaño 2 · Dispersión y Forma", target: 50000, pts: 10000 },
